@@ -1,0 +1,23 @@
+# Gradle & build outputs
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+
+# Local machine config (contains your PC SDK path)
+local.properties
+
+# Android Studio / IDE
+.idea/
+*.iml
+.DS_Store
+
+# Signing keys (NEVER upload these!)
+*.jks
+*.keystore
+keystore.properties
+
+# Logs & temp
+*.log
+captures/
