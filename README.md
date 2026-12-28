@@ -2,40 +2,37 @@
 
 A native Android app (Kotlin + Jetpack Compose + Material 3) with **4×2 (resizable to 4×4) & 2×2 home-screen widgets**, designed for **any bike or car** in India (**₹ INR** currency).
 
-## Features (v1.7.0)
+## Features (v1.8.0)
 
-- **Home-Screen Widgets (App + Widget synced themes)**
-  - **Dashboard Widget** (4×2, resizable up to 4×4): Last-tank mileage (`km/L`), delta vs avg, overall avg, monthly spend (`₹`), cost/km, color-coded remaining range + estimated days left, service/maintenance countdown, quick **`Odo`** button, and quick **`+ Fill`** overlay
-  - **Compact Widget** (2×2): Mileage, monthly spend, range bar, and quick **`+`** button
-  - **Glass / Opacity Slider** (`25%`–`100%`) to blend cleanly over any wallpaper
-- **4 Built-In Themes**
-  - **Titanium Frost** *(default)* — daylight silver-white with cobalt blue & teal
-  - **Rally Dakar** — desert night with rally orange & sand gold
-  - **Cyber Neon** — midnight indigo with electric cyan & hot magenta
-  - **Stealth Matte** — pure AMOLED black with acid-lime telemetry
-- **Smart Pump Calculator & Date Picker**
-  - Pre-fills last `price/L` — type **either** Liters **or** Total Cost (`₹`) and the other auto-calculates
-  - Backdate any fill-up with the built-in date picker
-- **Service & Invoice Tracker with Offline OCR**
-  - Log oil changes, chain lube, brake pads, air filter, tires, insurance & PUC/Reg
-  - **Share-to-MotoFuel** from any service app, Files, Gallery, or WhatsApp
-  - On-device **PDF & photo OCR** (`PdfRenderer` + Google ML Kit) auto-reads cost, invoice #, odometer & date — plus **`See text`** viewer and **`View Invoice`** button
-  - One-tap service interval presets for **bikes & cars** (`3,000 km`, `6,000 km`, `10,000 km`)
-- **Insights, Charts, Backup & Alerts**
-  - **Mileage Trend** & **6-Month Fuel Spend** charts + **Best/Worst Tank** & **Avg Ride/Day**
-  - **One-tap Backup & Restore (JSON)** + **CSV Export**
-  - Deduplicated **low-fuel, service & maintenance notifications** with daily background checks
+- **Multi-Vehicle Garage**: Track your **bike, car, or scooter** separately — each with its own mileage, tank size, service schedule, fuel logs, and active home-screen widget
+- **Home-Screen Widgets (App + Widget synced themes)**:
+  - **Dashboard Widget** (4×2, resizable up to 4×4): Mileage (`km/L`), delta vs avg, monthly spend (`₹`), cost/km, range + estimated days left, service countdown, quick **`Odo`** & **`+ Fill`** buttons
+  - **Compact Widget** (2×2): Mileage, monthly spend, range bar & quick **`+`** button
+  - **Glass / Opacity Slider** (`25%`–`100%`) + **App Icon Long-Press Shortcuts** (*Quick Fill* / *Update Odo*)
+- **4 Synced Themes**: **Titanium Frost** *(default)*, **Rally Dakar**, **Cyber Neon**, **Stealth Matte**
+- **Smart Fill-Up Logging**:
+  - **Fuel Type Tag** (`Petrol`, `XP95 / Prem`, `Diesel`, `CNG`, `E20`) with per-fuel `km/L` comparison
+  - **Trip-Meter Mode** (`Odometer` or `Trip km` input)
+  - **Smart Pump Calculator** (pre-filled `price/L`, auto-calculates liters ↔ cost) + date picker + **Undo Snackbar** on delete
+- **Service & Invoice Tracker with Offline OCR**:
+  - Share-to-MotoFuel from any service app, Files, Gallery, or WhatsApp
+  - On-device **PDF & photo OCR** (`PdfRenderer` + Google ML Kit) auto-reads cost, invoice #, odometer & date
+  - **Export Service History PDF** summary (great for resale!) + service interval presets (`3,000` / `6,000` / `10,000 km`)
+- **Insights, Charts, Full ZIP Backup & Updates**:
+  - **Mileage Trend**, **6-Month Fuel Spend**, & **Fuel Price (`₹/L`) Trend** charts + **Best/Worst Tank** & **Avg Ride/Day**
+  - **Full ZIP Backup & Restore** (saves all vehicles, logs, settings **and attached invoice PDFs/photos!**) + legacy `.json` restore + CSV export
+  - Smart **low-fuel, service & maintenance notifications** with daily background checks
+  - In-app **Check Updates** (via GitHub Releases) & **Share App** button
 
 ## Download & Install
-1. Open the **Releases** section on the right side of this GitHub page.
-2. Download **`MotoFuel-v1.7.0.apk`**.
-3. Open it on your Android phone → allow **Install unknown apps** if prompted.
-4. If Play Protect asks *"App not recognized"*, tap **More details → Install anyway**.
-5. Open **MotoFuel** → **Vehicle** tab to set your vehicle name, tank size, service interval, theme & pin the home-screen widget!
+1. Open **Releases** on the right side of this GitHub page.
+2. Download the signed **`MotoFuel-v1.8.0-arm64.apk`** (smaller release build for modern 64-bit Android phones).
+3. Open it → allow **Install unknown apps** if prompted.
+4. If Play Protect shows *"App not recognized"*, tap **More details → Install anyway**.
+   *(If upgrading from v1.7.0 debug build: take a **Backup ZIP** in **Vehicle** tab first, uninstall old debug app once, install `v1.8.0` release, then **Restore**. All future v1.8.x+ updates install right over the top with zero data loss!)*
 
 ## Build from Source
 Requirements: JDK 17+ (built with JDK 22) and Android SDK 34 (`build-tools 34.0.0`).
 ```powershell
-.\gradlew.bat testDebugUnitTest assembleDebug
+.\gradlew.bat testDebugUnitTest assembleRelease
 ```
-Output APK: `app\build\outputs\apk\debug\app-debug.apk`
