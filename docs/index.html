@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoFuel — Offline Fuel, Mileage, Docs & Trip Cost Tracker for India</title>
+  <meta name="description" content="Track bike & car mileage (km/L), fuel spend (₹), RC/DL/Insurance/PUC docs, service invoices & trip petrol split — 100% offline, zero ads, no login." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #182235;
+      --border: #2a3a54;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent2: #14b8a6;
+      --good: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0 36px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: grid; place-items: center; color: #fff; font-size: 16px;
+    }
+    .pill-nav {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .pill-nav:hover { color: var(--text); border-color: var(--accent); }
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center;
+      padding: 12px 0 48px;
+    }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center;
+      background: rgba(59,130,246,.14); border: 1px solid rgba(59,130,246,.35);
+      color: #93c5fd; padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.1; font-weight: 900; letter-spacing: -.02em; margin-bottom: 16px; }
+    h1 span { color: #60a5fa; }
+    .sub { color: var(--muted); font-size: 17px; max-width: 540px; margin-bottom: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff; text-decoration: none; font-weight: 800; font-size: 16px;
+      padding: 14px 24px; border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(37,99,235,.35);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--text); text-decoration: none; font-weight: 700; font-size: 15px;
+      padding: 14px 20px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .trust { display: flex; flex-wrap: wrap; gap: 10px; color: #cbd5e1; font-size: 13px; font-weight: 600; }
+    .trust span { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+
+    /* Phone mock */
+    .phone {
+      background: #0f172a; border: 8px solid #1f2937; border-radius: 34px; padding: 16px;
+      box-shadow: 0 30px 70px rgba(0,0,0,.55); max-width: 310px; margin: 0 auto;
+    }
+    .p-card {
+      background: linear-gradient(145deg, #eff6ff, #dbeafe); color: #0f172a;
+      border-radius: 20px; padding: 16px; margin-bottom: 12px;
+    }
+    .p-row { display: flex; justify-content: space-between; align-items: center; }
+    .p-badge {
+      background: #dcfce7; color: #15803d; font-size: 10px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .p-big { font-size: 38px; font-weight: 900; line-height: 1.05; margin-top: 8px; }
+    .p-unit { font-size: 14px; font-weight: 700; color: #475569; }
+    .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .p-tile { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 10px; }
+    .p-tile small { color: #94a3b8; font-size: 9px; font-weight: 700; display: block; }
+    .p-tile strong { font-size: 14px; color: #fff; }
+    .p-doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .p-doc { background: #111827; border: 1px solid #2a3a54; border-radius: 12px; padding: 9px; }
+    .p-doc b { font-size: 12px; display: flex; justify-content: space-between; }
+    .ok { color: #4ade80; } .warn { color: #fbbf24; } .bad { color: #fb7185; }
+    .p-doc small { color: #94a3b8; font-size: 10px; }
+
+    h2 { font-size: 26px; font-weight: 800; margin: 44px 0 18px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+    }
+    .feat .icon { font-size: 24px; margin-bottom: 10px; }
+    .feat h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .feat p { color: var(--muted); font-size: 14px; }
+
+    .install {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 26px; margin-top: 40px;
+    }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .step { background: var(--card); border-radius: 16px; padding: 16px; border: 1px solid var(--border); }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--accent);
+      color: #fff; font-weight: 800; display: grid; place-items: center; margin-bottom: 10px; font-size: 13px;
+    }
+    .step p { color: #cbd5e1; font-size: 14px; }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 13px;
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    footer a { color: #60a5fa; text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .hero, .features, .steps { grid-template-columns: 1fr; }
+      .hero { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="brand-dot">⛽</div>
+        <span>MotoFuel</span>
+      </div>
+      <a class="pill-nav" href="https://github.com/GuntuDurgaSaiPrasad/MotoFuel" target="_blank" rel="noopener">GitHub Repo</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">🇮🇳 Made for Indian Bikes & Cars • v2.1.0</div>
+        <h1>Know Your Real <span>Mileage</span>, Keep Docs Safe & Split Trip Fuel.</h1>
+        <p class="sub">
+          Track tank-to-tank mileage (km/L), monthly fuel spend (₹), service invoices, and RC / DL / Insurance / PUC expiry alerts — right on your home screen. <strong>No login. No ads. 100% offline on your phone.</strong>
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://github.com/GuntuDurgaSaiPrasad/MotoFuel/releases/latest">
+            ⬇ Download Android APK (v2.1.0)
+          </a>
+          <a class="btn-ghost" href="#features">See Features</a>
+        </div>
+        <div class="trust">
+          <span>🔒 100% Offline Data</span>
+          <span>🚫 Zero Ads</span>
+          <span>💸 Free (₹0)</span>
+          <span>📱 Home Widgets</span>
+        </div>
+      </div>
+
+      <div class="phone" aria-label="MotoFuel Preview">
+        <div class="p-card">
+          <div class="p-row">
+            <strong style="font-size:13px;">My Commuter Bike</strong>
+            <span class="p-badge">GOOD</span>
+          </div>
+          <div class="p-big">44.2 <span class="p-unit">km/L</span></div>
+          <div style="font-size:11px;font-weight:700;color:#15803d;margin-top:4px;">+1.8 km/L vs overall avg</div>
+        </div>
+        <div class="p-grid">
+          <div class="p-tile"><small>THIS MONTH</small><strong style="color:#60a5fa;">₹2,140</strong></div>
+          <div class="p-tile"><small>COST / KM</small><strong style="color:#2dd4bf;">₹2.36/km</strong></div>
+          <div class="p-tile"><small>EST. RANGE</small><strong>~310 km</strong></div>
+          <div class="p-tile"><small>NEXT SERVICE</small><strong>1,840 km</strong></div>
+        </div>
+        <div class="p-doc-grid">
+          <div class="p-doc"><b>RC <span class="ok">Valid</span></b><small>TS09 AB 1234</small></div>
+          <div class="p-doc"><b>DL <span class="ok">2036</span></b><small>Shared • All</small></div>
+          <div class="p-doc"><b>Insurance <span class="warn">14d</span></b><small>Policy PDF</small></div>
+          <div class="p-doc"><b>PUC <span class="bad">Expired</span></b><small>Emission Cert</small></div>
+        </div>
+      </div>
+    </section>
+
+    <h2 id="features">Everything a Bike or Car Owner Needs</h2>
+    <div class="features">
+      <div class="feat">
+        <div class="icon">📱</div>
+        <h3>Live Home-Screen Widgets</h3>
+        <p>4×2 (resizable to 4×4) & 2×2 widgets with quick <strong>Odo</strong> and <strong>+ Fill</strong> buttons, glass opacity slider, and 4 synced themes.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🪪</div>
+        <h3>Traffic-Check Quick Show</h3>
+        <p>Store RC, DL, Insurance, PUC & invoices with Biometric lock, OCR expiry alerts, and a max-brightness swipeable card deck for checks.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🗺️</div>
+        <h3>Map, Trip Cost & Fuel Split</h3>
+        <p>Nearby-first place search, real road distance, tank check, 1-tap petrol/puncture finder, and shareable trip split cards for group rides.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🧾</div>
+        <h3>Service & Invoice OCR</h3>
+        <p>Share any service PDF or screenshot to MotoFuel to auto-read cost, odometer & invoice #. Export a clean PDF report for resale value.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🏍️</div>
+        <h3>Multi-Vehicle Garage</h3>
+        <p>Manage bikes, scooters, and cars separately — each with its own mileage, fuel type comparison, service schedule, and alerts.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">📦</div>
+        <h3>Full ZIP Backup & Share Cards</h3>
+        <p>Back up all vehicles, logs, invoices & docs in one offline ZIP file. Share crisp 1080×1350 Mileage & Trip Split cards to WhatsApp.</p>
+      </div>
+    </div>
+
+    <section class="install">
+      <h2 style="margin:0;">Install in 30 Seconds (Android 8+)</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <p>Tap <strong>Download Android APK (v2.1.0)</strong> above to get the signed 24 MB release file.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p>Open the downloaded APK and allow <strong>Install unknown apps</strong> for your browser when prompted.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p>If Play Protect asks, tap <strong>More details → Install anyway</strong>. Future updates install inside the app with zero data loss.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>MotoFuel</strong> by <strong>MotoMechG — Moto Mechanic Garage Pvt. Ltd.</strong></p>
+      <p style="margin-top:6px;">
+        100% on-device storage • No account required •
+        <a href="https://github.com/GuntuDurgaSaiPrasad/MotoFuel/releases/latest">Latest Release</a> •
+        <a href="https://github.com/GuntuDurgaSaiPrasad/MotoFuel/issues">Report an Issue</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
