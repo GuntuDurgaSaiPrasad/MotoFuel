@@ -2,7 +2,7 @@
 
 A native Android app (Kotlin + Jetpack Compose + Material 3) with **4×2 (resizable to 4×4) & 2×2 home-screen widgets**, designed for **any bike or car** in India (**₹ INR** currency).
 
-## Features (v2.0.0)
+## Features (v2.0.1)
 
 - **Live Map, Directions & Trip Fuel Cost (`Home` → Directions button)**: Embedded **OpenStreetMap** (`OSMDroid` — ₹0, zero API keys!) with **nearby-first live place autocomplete** (distance labels, Photon + local Nominatim fallback), expandable full-screen **tap-to-pin** routing, real road distance/ETA (`OSRM`), **Trip Fuel Estimator** (liters, `₹` cost, `Tank OK` / `Refuel` check), 1-tap nearby **`Petrol` / `Service` / `Puncture` / `Parking`**, saved places (`Home`, `Work`), and 1-tap **Start** to launch **Google Maps** voice turn-by-turn navigation!
 
@@ -30,7 +30,7 @@ A native Android app (Kotlin + Jetpack Compose + Material 3) with **4×2 (resiza
 
 ## Download & Install
 1. Open **Releases** on the right side of this GitHub page.
-2. Download the signed **`MotoFuel-v2.0.0-arm64.apk`** (smaller release build for modern 64-bit Android phones).
+2. Download the signed **`MotoFuel-v2.0.1-arm64.apk`** (smaller release build for modern 64-bit Android phones).
 3. Open it → allow **Install unknown apps** if prompted.
 4. If Play Protect shows *"App not recognized"*, tap **More details → Install anyway**.
    *(If upgrading from v1.7.0 debug build: take a **Backup ZIP** in **Vehicle** tab first, uninstall old debug app once, install `v1.8.0` release, then **Restore**. All future v1.8.x+ updates install right over the top with zero data loss!)*
