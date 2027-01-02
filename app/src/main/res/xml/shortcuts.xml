@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="quick_fill"
+        android:enabled="true"
+        android:icon="@drawable/ic_fuel_pump"
+        android:shortcutShortLabel="@string/shortcut_fill_short"
+        android:shortcutLongLabel="@string/shortcut_fill_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.motofuel.tracker"
+            android:targetClass="com.motofuel.tracker.QuickLogActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="quick_odo"
+        android:enabled="true"
+        android:icon="@drawable/ic_fuel_pump"
+        android:shortcutShortLabel="@string/shortcut_odo_short"
+        android:shortcutLongLabel="@string/shortcut_odo_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.motofuel.tracker"
+            android:targetClass="com.motofuel.tracker.QuickOdoActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">MotoFuel</string>
+    <string name="widget_dashboard_label">MotoFuel Dashboard (4×2)</string>
+    <string name="widget_dashboard_desc">Vehicle mileage, monthly spend, cost/km, remaining range &amp; quick fill button</string>
+    <string name="widget_compact_label">MotoFuel Compact (2×2)</string>
+    <string name="widget_compact_desc">Compact mileage, range gauge, monthly spend &amp; quick + button</string>
+    <string name="shortcut_fill_short">Quick Fill</string>
+    <string name="shortcut_fill_long">Log a fuel fill-up</string>
+    <string name="shortcut_odo_short">Update Odo</string>
+    <string name="shortcut_odo_long">Update current odometer</string>
+</resources>
